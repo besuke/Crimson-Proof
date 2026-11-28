@@ -52,17 +52,26 @@
 - 市場の気配値（Bloomberg のデータ）は表や出力に出さない。例の入力は合成の値と明記する。
 - コミットと push は、ユーザーに頼まれたときだけ行う。
 
-## 現在の状態と次の作業（引継ぎ、2026-11-10）
+## 現在の状態と次の作業（引継ぎ、2026-11-28）
 
-**進め方**（ユーザーの指示）：第I部を 1 章ずつ、Claude が執筆（本文・Lean のコード・演習）→ ChatGPT が内容をレビュー（ユーザーが読んだ『Lean Programming for AI Agents』と照らす）→ Claude が指摘を反映し、Lean の検証と描画を確かめる → 章ごとに commit と push、の順に進める。
+**進め方**（ユーザーの指示）：1 章ずつ、Claude が執筆（本文・Lean のコード・演習）→ ChatGPT が内容をレビュー → Claude が指摘を反映し、Lean の検証と描画を確かめる → 章ごとに commit と push、の順に進める。1 回の作業は短く区切り、長い調査や追加の実験に入る前に報告する。確かめるのに時間がかかることは「未確認」と記録して先へ進む。
+
+- ChatGPT は GitHub の URL を読めない。レビューに出すときは、ファイルを `.txt` にしてデスクトップ（OneDrive の下、`C:\Users\besuk\OneDrive\デスクトップ`）に写す。
+- 第II部の章立ては固定しない。各章は、先に構成案と Lean で示す命題の一覧を出し、ユーザーの了承を得てから書く。第II部の章の順は「市場の仮定 → 命題 → Lean → 数値の確認 → 示したこと・示していないこと」。
 
 **状態**：
 
-- 目次：はじめに、第I部の第1〜9章。第II部・第III部はまだない。章番号は `_quarto.yml` の `number-sections: true` で自動採番。描画の対象は `index.qmd` とルートの `ch*.qmd`。
-- 第I部の章ファイル（ルート）：`ch01_computation_and_proof.qmd` 〜 `ch09_ai_and_formal_proof.qmd`。
-- Lean：旧構成の `PrdcTerms.lean`、`PrdcCoupon.lean`、`PrdcContract.lean` の 7 定理（警告なし、公理は標準の 3 つだけ。2026-11-08 に確認）。旧原稿と、のちの章が使う。
+- 目次：はじめに、第I部の第1〜9章、第II部の第10〜12章。第III部はまだない。章番号は `_quarto.yml` の `number-sections: true` で自動採番。描画の対象は `index.qmd` とルートの `ch*.qmd`。
+- 第I部（全 9 章、すべてレビューと修正が済んでいる）：`ch01_computation_and_proof.qmd` 〜 `ch09_ai_and_formal_proof.qmd`。Lean は `lean/LagrangeAcademy/PartI/Ch01ComputationProof.lean` 〜 `Ch09AIProof.lean`（計 93 定理）。Lean が受け付けない例は `lean/scripts/chNN_checks.lean`（ライブラリに入れない）。
+- 第II部「無裁定を中心とした金融数学」：Lean は `lean/LagrangeAcademy/PartII/`（計 60 定理）。
+  - 第10章 有限市場における無裁定と価格の一意性（`ch10_finite_market.qmd`、`Ch10FiniteMarket.lean`、27 定理）
+  - 第11章 ニューメレールと価格の正規化（`ch11_numeraire.qmd`、`Ch11Numeraire.lean`、20 定理。Mathlib に `_root_.normalize` があるので関数名は `normalizeBy`）
+  - 第12章 有限市場の資産価格の基本定理（`ch12_ftap.qmd`、`Ch12FTAP.lean`、13 定理。レビュー反映版は `222c5a7`）。逆向きは Mathlib の `geometric_hahn_banach_compact_closed` と、ファイル内で定義した `simplex` で証明した（Mathlib の `stdSimplex` は非推奨のため）。`Nonempty Ω` は仮定しない（ユーザーの了承済み）。
+- 旧構成の Lean：`PrdcTerms.lean`、`PrdcCoupon.lean`、`PrdcContract.lean` の 7 定理。`scripts/print_axioms.lean` の確認対象は、第I部・第II部と合わせて 160 定理。
 - `R/utility_LAD.R`：パッケージの確認、ソースの表示、PRDC の例の入力、rmql の呼び出し、無裁定の関係の数値による確認、整形。読み込むと rmql が入っているかを確かめる。
 - PRDC の発展の計画（5 段階、段 A〜C、発行体コールと Longstaff–Schwartz）と、未証明の命題は、旧原稿 `previous/chapters/ch09_applications.qmd` の「この節の発展の計画」「この節に残る命題」にある。第III部の検討で使う。
+
+**次の作業**（ユーザーが指示したときだけ始める）：第13章。有限・1 期間の基本定理を、多期間の条件付き期待値とマルチンゲールにつなぐ。最初に構成案と命題の一覧を出す。
 
 **人の確認待ち**（ユーザーの作業）：旧原稿 `previous/chapters/ch05_assumptions_and_scope.qmd` の「命題と実装を照らす」の表と、確認の記録の「人の確認待ち」。すべて「未」。
 

@@ -15,3 +15,4 @@ public import LagrangeAcademy.PartI.Ch09AIProof
 public import LagrangeAcademy.PartII.Ch10FiniteMarket
 public import LagrangeAcademy.PartII.Ch11Numeraire
 public import LagrangeAcademy.PartII.Ch12FTAP
+public import LagrangeAcademy.PartII.Ch13Martingale

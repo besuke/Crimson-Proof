@@ -195,3 +195,29 @@ import LagrangeAcademy
 #print axioms LagrangeAcademy.Ch12.threeStateExt_isArbitrage_buy
 #print axioms LagrangeAcademy.Ch12.threeStateExt_isArbitrage_sell
 #print axioms LagrangeAcademy.Ch12.threeStateExt_noArbitrage_iff
+
+-- PartII/Ch13Martingale.lean (Part II, chapter 13, stage 1)
+#print axioms LagrangeAcademy.Ch13.mass_pos
+#print axioms LagrangeAcademy.Ch13.condExp_add
+#print axioms LagrangeAcademy.Ch13.condExp_smul
+#print axioms LagrangeAcademy.Ch13.condExp_const
+#print axioms LagrangeAcademy.Ch13.condExp_mul_of_measurable
+#print axioms LagrangeAcademy.Ch13.block_sum_condExp
+#print axioms LagrangeAcademy.Ch13.condExp_condExp
+#print axioms LagrangeAcademy.Ch13.expect_condExp
+#print axioms LagrangeAcademy.Ch13.IsMartingale.expect_eq
+#print axioms LagrangeAcademy.Ch13.condExp_sum
+#print axioms LagrangeAcademy.Ch13.value_eq_initial_add_gains
+#print axioms LagrangeAcademy.Ch13.value_isMartingale
+#print axioms LagrangeAcademy.Ch13.noArbitrage_of_martingaleMeasure
+#print axioms LagrangeAcademy.Ch13.condExp_eq_of_num
+#print axioms LagrangeAcademy.Ch13.qUp_pos
+#print axioms LagrangeAcademy.Ch13.qUp_lt_one
+#print axioms LagrangeAcademy.Ch13.qStep_pos
+#print axioms LagrangeAcademy.Ch13.binProb_pos
+#print axioms LagrangeAcademy.Ch13.binS_stock_adapted
+#print axioms LagrangeAcademy.Ch13.binS_stock_condExp
+#print axioms LagrangeAcademy.Ch13.binomial2_isMartingaleMeasure
+#print axioms LagrangeAcademy.Ch13.binomial2_noArbitrage
+#print axioms LagrangeAcademy.Ch13.binomial2_backward1_eq_condExp
+#print axioms LagrangeAcademy.Ch13.binomial2_backward_eq_expect
